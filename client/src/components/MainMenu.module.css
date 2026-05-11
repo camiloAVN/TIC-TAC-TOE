@@ -45,6 +45,41 @@
   min-width: min(300px, 80vw);
 }
 
+.statusBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.companyActive {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  color: var(--color-magenta);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgba(255, 0, 170, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 0, 170, 0.06);
+}
+
+.companyActive strong {
+  color: var(--color-white);
+}
+
+.companyDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-magenta);
+  box-shadow: 0 0 6px var(--color-magenta);
+  animation: connectedPulse 2s infinite;
+  flex-shrink: 0;
+}
+
 .backendStatus {
   font-family: var(--font-mono);
   font-size: clamp(0.65rem, 1.5vw, 0.75rem);

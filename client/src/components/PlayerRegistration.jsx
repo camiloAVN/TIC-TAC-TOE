@@ -5,7 +5,6 @@ import { GlowButton } from './GlowButton';
 import { NeonInput } from './NeonInput';
 import styles from './PlayerRegistration.module.css';
 
-// Validaciones de formulario
 function validate(data) {
   const errors = {};
   if (!data.name || data.name.trim().length < 2) errors.name = 'Mínimo 2 caracteres';
@@ -18,13 +17,13 @@ function validate(data) {
 
 function PlayerForm({ playerNumber, variant, formData, onChange, onSymbolChange, otherSymbol }) {
   const errors = validate(formData);
-  const hasErrors = Object.keys(errors).length > 0;
   const isTouched = formData._touched;
 
   return (
     <div className={`${styles.playerForm} ${variant === 'magenta' ? styles.player2 : ''}`}>
       <div className={styles.playerTitle}>
-        {variant === 'magenta' ? <span style={{ color: 'var(--color-magenta)' }}>Jugador 2</span>
+        {variant === 'magenta'
+          ? <span style={{ color: 'var(--color-magenta)' }}>Jugador 2</span>
           : <span style={{ color: 'var(--color-cyan)' }}>Jugador {playerNumber}</span>}
       </div>
 
@@ -69,7 +68,11 @@ function PlayerForm({ playerNumber, variant, formData, onChange, onSymbolChange,
             </button>
           ))}
         </div>
-        {isTouched && errors.symbol && <span style={{ color: 'var(--color-error)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>{errors.symbol}</span>}
+        {isTouched && errors.symbol && (
+          <span style={{ color: 'var(--color-error)', fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>
+            {errors.symbol}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -78,7 +81,7 @@ function PlayerForm({ playerNumber, variant, formData, onChange, onSymbolChange,
 const EMPTY_FORM = { name: '', age: '', email: '', symbol: '', _touched: false };
 
 export function PlayerRegistration() {
-  const { gameMode, goToGame, goToMenu, backendOnline, setCurrentGameId } = useGame();
+  const { gameMode, goToGame, goToMenu, backendOnline, setCurrentGameId, activeCompany } = useGame();
   const [p1, setP1] = useState({ ...EMPTY_FORM, symbol: 'X' });
   const [p2, setP2] = useState({ ...EMPTY_FORM, symbol: 'O' });
   const [loading, setLoading] = useState(false);
@@ -100,7 +103,6 @@ export function PlayerRegistration() {
   const canStart = Object.keys(p1Errors).length === 0 && Object.keys(p2Errors).length === 0;
 
   const handleStart = async () => {
-    // Marcar como tocados para mostrar errores
     setP1(prev => ({ ...prev, _touched: true }));
     setP2(prev => ({ ...prev, _touched: true }));
     if (!canStart) return;
@@ -116,11 +118,19 @@ export function PlayerRegistration() {
       };
 
       if (backendOnline) {
-        const saved1 = await registerPlayer({ name: p1.name, age: parseInt(p1.age), email: p1.email, symbol: p1.symbol });
+        const companyId = activeCompany?.id || null;
+
+        const saved1 = await registerPlayer({
+          name: p1.name, age: parseInt(p1.age), email: p1.email,
+          symbol: p1.symbol, company_id: companyId,
+        });
         if (saved1) player1Data.id = saved1.id;
 
         if (gameMode === 'duo') {
-          const saved2 = await registerPlayer({ name: p2.name, age: parseInt(p2.age), email: p2.email, symbol: p2.symbol });
+          const saved2 = await registerPlayer({
+            name: p2.name, age: parseInt(p2.age), email: p2.email,
+            symbol: p2.symbol, company_id: companyId,
+          });
           if (saved2) player2Data.id = saved2.id;
         }
 
@@ -141,9 +151,17 @@ export function PlayerRegistration() {
   return (
     <div className={styles.screen}>
       <h2 className={styles.title}>Registro de Jugadores</h2>
-      <p className={styles.subtitle}>
-        {gameMode === 'solo' ? 'Modo 1 Jugador — vs CPU Minimax' : 'Modo 2 Jugadores — Local'}
-      </p>
+
+      {/* Indicador de empresa activa */}
+      {activeCompany ? (
+        <p className={styles.companyBadge}>
+          Evento activo: <strong>{activeCompany.name}</strong>
+        </p>
+      ) : (
+        <p className={styles.subtitle}>
+          {gameMode === 'solo' ? 'Modo 1 Jugador — vs CPU Minimax' : 'Modo 2 Jugadores — Local'}
+        </p>
+      )}
 
       <div className={styles.forms}>
         <PlayerForm
@@ -172,12 +190,21 @@ export function PlayerRegistration() {
         {gameMode === 'solo' && (
           <>
             <div className={styles.divider}>VS</div>
-            <div className={`${styles.playerForm} ${styles.player2}`} style={{ justifyContent: 'center', alignItems: 'center', minHeight: 280 }}>
-              <div className={styles.playerTitle}><span style={{ color: 'var(--color-magenta)' }}>CPU</span></div>
-              <div style={{ fontFamily: 'var(--font-title)', fontSize: '5rem', color: 'var(--color-magenta)', textShadow: 'var(--glow-magenta)', marginTop: '1rem' }}>
+            <div className={`${styles.playerForm} ${styles.player2}`}
+              style={{ justifyContent: 'center', alignItems: 'center', minHeight: 240 }}>
+              <div className={styles.playerTitle}>
+                <span style={{ color: 'var(--color-magenta)' }}>CPU</span>
+              </div>
+              <div style={{
+                fontFamily: 'var(--font-title)', fontSize: '4rem',
+                color: 'var(--color-magenta)', textShadow: 'var(--glow-magenta)', marginTop: '1rem'
+              }}>
                 {p1.symbol === 'X' ? 'O' : 'X'}
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-gray-light)', marginTop: '0.5rem', letterSpacing: '0.1em' }}>
+              <div style={{
+                fontFamily: 'var(--font-mono)', fontSize: '0.8rem',
+                color: 'var(--color-gray-light)', marginTop: '0.5rem', letterSpacing: '0.1em'
+              }}>
                 Minimax — Invencible
               </div>
             </div>

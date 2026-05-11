@@ -4,7 +4,7 @@ import { ParticleBackground } from './ParticleBackground';
 import styles from './MainMenu.module.css';
 
 export function MainMenu() {
-  const { startGame, backendOnline, setScreen } = useGame();
+  const { startGame, backendOnline, setScreen, activeCompany } = useGame();
 
   return (
     <>
@@ -27,9 +27,17 @@ export function MainMenu() {
           </GlowButton>
         </div>
 
-        <div className={styles.backendStatus}>
-          <span className={`${styles.dot} ${backendOnline ? styles.online : ''}`} />
-          {backendOnline ? 'Base de datos conectada' : 'Modo offline — sin persistencia'}
+        <div className={styles.statusBar}>
+          {activeCompany && (
+            <div className={styles.companyActive}>
+              <span className={styles.companyDot} />
+              Evento: <strong>{activeCompany.name}</strong>
+            </div>
+          )}
+          <div className={styles.backendStatus}>
+            <span className={`${styles.dot} ${backendOnline ? styles.online : ''}`} />
+            {backendOnline ? 'Base de datos conectada' : 'Modo offline'}
+          </div>
         </div>
       </div>
     </>

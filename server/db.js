@@ -4,9 +4,7 @@ const fs = require('fs');
 
 const dbPath = path.join(__dirname, 'triqui.db');
 
-// node-sqlite3-wasm usa un directorio .lock para controlar acceso.
-// Si el proceso anterior crasheó sin liberarlo, el siguiente arranque falla.
-// Lo limpiamos aquí al inicio para evitar ese error.
+// Limpiar lock huérfano si el proceso anterior crasheó
 const lockPath = dbPath + '.lock';
 if (fs.existsSync(lockPath)) {
   fs.rmSync(lockPath, { recursive: true, force: true });
@@ -14,13 +12,19 @@ if (fs.existsSync(lockPath)) {
 
 const db = new Database(dbPath);
 
-// Activar integridad referencial (ignorar si el driver no lo soporta)
 try { db.exec('PRAGMA foreign_keys = ON'); } catch (_) {}
 
-// Crear tablas si no existen
+// Crear tablas base
 db.exec(`
+  CREATE TABLE IF NOT EXISTS companies (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+
   CREATE TABLE IF NOT EXISTS players (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id INTEGER,
     name TEXT NOT NULL,
     age INTEGER NOT NULL,
     email TEXT NOT NULL,
@@ -39,5 +43,13 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 `);
+
+// Migración: agregar company_id a players si viene de una versión anterior
+try {
+  const cols = db.prepare("PRAGMA table_info(players)").all().map(c => c.name);
+  if (!cols.includes('company_id')) {
+    db.exec('ALTER TABLE players ADD COLUMN company_id INTEGER');
+  }
+} catch (_) {}
 
 module.exports = db;

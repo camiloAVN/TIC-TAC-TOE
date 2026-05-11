@@ -3,7 +3,6 @@ import { checkBackend } from '../utils/api';
 
 const GameContext = createContext(null);
 
-// Pantallas posibles
 export const SCREENS = {
   MENU: 'menu',
   REGISTRATION: 'registration',
@@ -12,16 +11,26 @@ export const SCREENS = {
   SETTINGS: 'settings',
 };
 
+function loadActiveCompany() {
+  try {
+    const stored = localStorage.getItem('triqui_active_company');
+    return stored ? JSON.parse(stored) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function GameProvider({ children }) {
   const [screen, setScreen] = useState(SCREENS.MENU);
-  const [gameMode, setGameMode] = useState(null); // 'solo' | 'duo'
+  const [gameMode, setGameMode] = useState(null);
   const [player1, setPlayer1] = useState(null);
   const [player2, setPlayer2] = useState(null);
   const [gameResult, setGameResult] = useState(null);
   const [backendOnline, setBackendOnline] = useState(false);
   const [currentGameId, setCurrentGameId] = useState(null);
+  // Empresa activa: persiste entre recargas vía localStorage
+  const [activeCompany, setActiveCompany] = useState(loadActiveCompany);
 
-  // Verificar estado del backend al iniciar
   useEffect(() => {
     checkBackend().then(online => setBackendOnline(online));
   }, []);
@@ -58,6 +67,19 @@ export function GameProvider({ children }) {
     setScreen(SCREENS.REGISTRATION);
   };
 
+  // Iniciar sesión para una empresa — persiste en localStorage
+  const startCompanySession = (company) => {
+    setActiveCompany(company);
+    localStorage.setItem('triqui_active_company', JSON.stringify(company));
+    goToMenu();
+  };
+
+  // Terminar sesión de empresa
+  const endCompanySession = () => {
+    setActiveCompany(null);
+    localStorage.removeItem('triqui_active_company');
+  };
+
   return (
     <GameContext.Provider value={{
       screen, setScreen,
@@ -66,11 +88,14 @@ export function GameProvider({ children }) {
       gameResult,
       backendOnline,
       currentGameId, setCurrentGameId,
+      activeCompany,
       startGame,
       goToGame,
       goToVictory,
       goToMenu,
       goToRegistration,
+      startCompanySession,
+      endCompanySession,
     }}>
       {children}
     </GameContext.Provider>

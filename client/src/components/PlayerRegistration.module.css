@@ -32,6 +32,24 @@
   text-align: center;
 }
 
+.companyBadge {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  color: var(--color-magenta);
+  letter-spacing: 0.1em;
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+  text-align: center;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid rgba(255, 0, 170, 0.3);
+  border-radius: 20px;
+  background: rgba(255, 0, 170, 0.06);
+}
+
+.companyBadge strong {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
 .forms {
   display: flex;
   flex-wrap: wrap;           /* apilarse cuando no hay ancho suficiente */

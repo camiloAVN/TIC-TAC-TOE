@@ -1,6 +1,3 @@
-// Funciones para comunicarse con el backend Express
-// Si el backend no está disponible, las funciones fallan silenciosamente
-
 const BASE_URL = '/api';
 
 async function safeFetch(url, options = {}) {
@@ -12,7 +9,6 @@ async function safeFetch(url, options = {}) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch {
-    // Modo offline: retorna null sin lanzar error
     return null;
   }
 }
@@ -22,6 +18,7 @@ export async function checkBackend() {
   return result?.status === 'ok';
 }
 
+// ── Jugadores ─────────────────────────────────────────────
 export async function registerPlayer(playerData) {
   return safeFetch(`${BASE_URL}/players`, {
     method: 'POST',
@@ -29,6 +26,7 @@ export async function registerPlayer(playerData) {
   });
 }
 
+// ── Partidas ──────────────────────────────────────────────
 export async function createGame(gameData) {
   return safeFetch(`${BASE_URL}/games`, {
     method: 'POST',
@@ -49,4 +47,31 @@ export async function getGames() {
 
 export async function clearGames() {
   return safeFetch(`${BASE_URL}/games`, { method: 'DELETE' });
+}
+
+// ── Empresas ──────────────────────────────────────────────
+export async function getCompanies() {
+  return safeFetch(`${BASE_URL}/companies`);
+}
+
+export async function createCompany(data) {
+  return safeFetch(`${BASE_URL}/companies`, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function updateCompany(id, data) {
+  return safeFetch(`${BASE_URL}/companies/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteCompany(id) {
+  return safeFetch(`${BASE_URL}/companies/${id}`, { method: 'DELETE' });
+}
+
+export async function getCompanyPlayers(id) {
+  return safeFetch(`${BASE_URL}/companies/${id}/players`);
 }

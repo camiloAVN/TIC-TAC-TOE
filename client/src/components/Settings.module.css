@@ -4,19 +4,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* min-height: scrollable, el contenido puede ser más largo que la pantalla */
   min-height: 100vh;
-  padding: clamp(1.5rem, 3vh, 3rem) clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 3vh, 2.5rem) clamp(1rem, 3vw, 2rem);
   padding-bottom: 3rem;
   animation: fadeIn 0.5s ease both;
 }
 
+/* ── Header ───────────────────────────────────────────── */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 960px;
+  max-width: 860px;
   margin-bottom: 2rem;
   flex-wrap: wrap;
   gap: 1rem;
@@ -32,17 +32,267 @@
   text-transform: uppercase;
 }
 
+/* ── Empresa activa banner ─────────────────────────────── */
+.activeBanner {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(255, 0, 170, 0.07);
+  border: 1px solid rgba(255, 0, 170, 0.3);
+  border-radius: 6px;
+  padding: 0.75rem 1.2rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.activeBannerText {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-magenta);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.activeBannerText strong {
+  color: var(--color-white);
+  font-size: 1rem;
+}
+
+.activeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-magenta);
+  box-shadow: 0 0 6px var(--color-magenta);
+  animation: connectedPulse 2s infinite;
+  flex-shrink: 0;
+}
+
+/* ── Formulario nueva empresa ─────────────────────────── */
+.addForm {
+  display: flex;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 860px;
+  margin-bottom: 1.5rem;
+  align-items: flex-end;
+}
+
+.addForm input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: var(--border-radius);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.addForm input::placeholder { color: var(--color-gray); }
+
+.addForm input:focus {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.15);
+  background: rgba(0, 240, 255, 0.07);
+}
+
+/* ── Lista de empresas ────────────────────────────────── */
+.companiesList {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.companyCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: rgba(0, 240, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: 6px;
+  transition: border-color var(--transition);
+  flex-wrap: wrap;
+}
+
+.companyCard:hover {
+  border-color: rgba(0, 240, 255, 0.25);
+}
+
+.companyCard.isActive {
+  border-color: rgba(255, 0, 170, 0.35);
+  background: rgba(255, 0, 170, 0.04);
+}
+
+.companyInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.companyName {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.companyCard.isActive .companyName {
+  color: var(--color-magenta);
+  text-shadow: var(--glow-magenta);
+}
+
+.companyMeta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-gray-light);
+  margin-top: 0.2rem;
+  letter-spacing: 0.05em;
+}
+
+/* Edición inline del nombre */
+.editInput {
+  width: 100%;
+  padding: 0.4rem 0.7rem;
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid var(--color-cyan);
+  border-radius: var(--border-radius);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.iconBtn {
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--border-radius);
+  border: 1px solid;
+  cursor: pointer;
+  background: transparent;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.iconBtn.start {
+  color: var(--color-cyan);
+  border-color: var(--color-cyan);
+}
+.iconBtn.start:hover {
+  background: var(--color-cyan);
+  color: var(--color-bg);
+  box-shadow: var(--glow-cyan);
+}
+
+.iconBtn.records {
+  color: var(--color-magenta);
+  border-color: var(--color-magenta);
+}
+.iconBtn.records:hover {
+  background: var(--color-magenta);
+  color: var(--color-bg);
+  box-shadow: var(--glow-magenta);
+}
+
+.iconBtn.edit {
+  color: var(--color-gray-light);
+  border-color: var(--color-gray);
+}
+.iconBtn.edit:hover {
+  color: var(--color-white);
+  border-color: var(--color-gray-light);
+}
+
+.iconBtn.save {
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+.iconBtn.save:hover {
+  background: var(--color-success);
+  color: var(--color-bg);
+}
+
+.iconBtn.del {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+.iconBtn.del:hover {
+  background: var(--color-error);
+  color: var(--color-bg);
+}
+
+.empty {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--color-gray);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+/* ── Vista de registros ──────────────────────────────── */
+.recordsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 860px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.recordsTitle {
+  font-family: var(--font-title);
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  font-weight: 700;
+  color: var(--color-magenta);
+  text-shadow: var(--glow-magenta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.recordsActions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
 .table {
   width: 100%;
-  max-width: 960px;
+  max-width: 860px;
   border-collapse: collapse;
   font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  font-size: clamp(0.75rem, 1.5vw, 0.88rem);
 }
 
 .table th {
   font-family: var(--font-title);
-  font-size: clamp(0.6rem, 1.2vw, 0.7rem);
+  font-size: clamp(0.6rem, 1.2vw, 0.68rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-cyan);
@@ -62,33 +312,33 @@
   background: rgba(0, 240, 255, 0.03);
 }
 
-.winCell {
-  color: var(--color-cyan);
-  font-weight: 600;
-}
-
-.drawCell {
+.numCell {
   color: var(--color-gray-light);
+  width: 40px;
 }
 
-.empty {
-  text-align: center;
-  padding: 2.5rem;
-  color: var(--color-gray);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
+.symbolCell {
+  font-family: var(--font-title);
+  font-weight: 700;
 }
 
-.actions {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
+.symbolCell.x { color: var(--color-cyan); text-shadow: var(--glow-cyan); }
+.symbolCell.o { color: var(--color-magenta); text-shadow: var(--glow-magenta); }
 
 .loading {
   font-family: var(--font-mono);
   color: var(--color-gray-light);
   padding: 2rem;
+  text-align: center;
   letter-spacing: 0.1em;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-gray-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  width: 100%;
+  max-width: 860px;
 }
