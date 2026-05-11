@@ -1,0 +1,78 @@
+/* Keyframes reutilizables para toda la app */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glitch {
+  0%   { text-shadow: 2px 0 var(--color-cyan), -2px 0 var(--color-magenta); }
+  20%  { text-shadow: -2px 0 var(--color-cyan), 2px 0 var(--color-magenta); clip-path: inset(10% 0 80% 0); }
+  40%  { text-shadow: 2px 2px var(--color-cyan), -2px -2px var(--color-magenta); clip-path: inset(50% 0 30% 0); }
+  60%  { text-shadow: -1px 0 var(--color-cyan), 1px 0 var(--color-magenta); clip-path: inset(80% 0 5% 0); }
+  80%  { text-shadow: 2px 0 var(--color-cyan), -2px 0 var(--color-magenta); clip-path: inset(0); }
+  100% { text-shadow: var(--glow-cyan); clip-path: inset(0); }
+}
+
+@keyframes glitchLoop {
+  0%, 90%, 100% { text-shadow: var(--glow-cyan); transform: none; }
+  91%  { text-shadow: 3px 0 var(--color-magenta), -3px 0 var(--color-cyan); transform: skewX(-2deg); }
+  93%  { text-shadow: -3px 0 var(--color-magenta), 3px 0 var(--color-cyan); transform: skewX(2deg); }
+  95%  { text-shadow: var(--glow-cyan); transform: none; }
+  97%  { text-shadow: 2px 0 var(--color-magenta); transform: skewX(-1deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes pulseGlowCyan {
+  0%, 100% { box-shadow: var(--glow-cyan); }
+  50%       { box-shadow: 0 0 4px var(--color-cyan); }
+}
+
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes particleFall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes victoryPulse {
+  0%, 100% { transform: scale(1); text-shadow: var(--glow-cyan); }
+  50%       { transform: scale(1.04); text-shadow: var(--glow-magenta); }
+}
+
+@keyframes drawX1 {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes drawO {
+  from { stroke-dashoffset: 283; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes winLineAppear {
+  from { opacity: 0; stroke-dashoffset: 300; }
+  to   { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes connectedPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--color-success); }
+  50%       { opacity: 0.5; box-shadow: none; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

@@ -1,0 +1,52 @@
+.status {
+  text-align: left;
+  padding: 0.5rem 0;
+  animation: fadeIn 0.4s ease both;
+}
+
+.turnLabel {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gray-light);
+  margin-bottom: 0.2rem;
+}
+
+.playerName {
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: color 0.3s, text-shadow 0.3s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40vw;
+}
+
+.playerName.cyan {
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+  animation: pulseGlow 2s infinite;
+}
+
+.playerName.magenta {
+  color: var(--color-magenta);
+  text-shadow: var(--glow-magenta);
+  animation: pulseGlow 2s infinite;
+}
+
+.thinking {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+  color: var(--color-gray-light);
+  letter-spacing: 0.12em;
+  margin-top: 0.2rem;
+}
+
+.dots span {
+  animation: pulseGlow 1s infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }

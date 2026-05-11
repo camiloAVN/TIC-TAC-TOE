@@ -1,0 +1,110 @@
+.screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Usar el viewport disponible sin desbordamiento */
+  height: 100vh;
+  height: 100dvh;         /* dvh descuenta barras de navegación en móvil */
+  gap: 1.5rem;
+  overflow: hidden;       /* el tablero siempre debe caber en pantalla */
+  animation: fadeIn 0.5s ease both;
+}
+
+.boardWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  /*
+    El tablero usa el mínimo entre:
+    - ancho disponible (90vw)
+    - alto disponible menos el espacio del topBar y gaps (≈160px)
+    Así siempre queda dentro de la pantalla sin importar la resolución.
+  */
+  width: min(90vw, calc(100vh - 160px), calc(100dvh - 160px));
+  height: min(90vw, calc(100vh - 160px), calc(100dvh - 160px));
+  position: relative;
+}
+
+/* SVG para líneas del tablero */
+.gridSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gridLine {
+  stroke: var(--color-cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px var(--color-cyan));
+  opacity: 0.8;
+}
+
+/* SVG de la línea ganadora superpuesto */
+.winOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.winLine {
+  stroke: var(--color-cyan);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 12px var(--color-cyan)) drop-shadow(0 0 24px var(--color-cyan));
+  stroke-dasharray: 300;
+  stroke-dashoffset: 0;
+  animation: winLineAppear 0.5s ease both;
+}
+
+.winLine.oWin {
+  stroke: var(--color-magenta);
+  filter: drop-shadow(0 0 12px var(--color-magenta)) drop-shadow(0 0 24px var(--color-magenta));
+}
+
+.wsIndicator {
+  position: fixed;
+  bottom: 1rem;
+  right: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-gray);
+  z-index: 100;
+}
+
+.wsDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-error);
+  flex-shrink: 0;
+}
+
+.wsDot.connected {
+  background: var(--color-success);
+  box-shadow: 0 0 6px var(--color-success);
+  animation: connectedPulse 2s infinite;
+}
+
+/* La barra superior coincide en ancho con el tablero */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(90vw, calc(100vh - 160px), calc(100dvh - 160px));
+  flex-shrink: 0;
+}

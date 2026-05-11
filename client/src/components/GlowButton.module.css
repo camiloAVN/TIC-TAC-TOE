@@ -1,0 +1,78 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: clamp(0.6rem, 1.5vh, 1rem) clamp(1.2rem, 3vw, 2.5rem);
+  font-family: var(--font-title);
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  background: transparent;
+  border: 2px solid var(--color-cyan);
+  border-radius: var(--border-radius);
+  box-shadow: var(--glow-cyan), inset 0 0 12px rgba(0, 240, 255, 0.08);
+  transition: all var(--transition);
+  overflow: hidden;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.button:hover:not(:disabled) {
+  color: var(--color-bg);
+  background: var(--color-cyan);
+  box-shadow: var(--glow-cyan), 0 0 60px rgba(0, 240, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.button:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Variante magenta */
+.magenta {
+  color: var(--color-magenta);
+  border-color: var(--color-magenta);
+  box-shadow: var(--glow-magenta), inset 0 0 12px rgba(255, 0, 170, 0.08);
+}
+
+.magenta:hover:not(:disabled) {
+  color: var(--color-bg);
+  background: var(--color-magenta);
+  box-shadow: var(--glow-magenta), 0 0 60px rgba(255, 0, 170, 0.4);
+}
+
+/* Variante pequeña */
+.small {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.8rem;
+}
+
+/* Variante grande */
+.large {
+  padding: 1.4rem 3.5rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.18em;
+}

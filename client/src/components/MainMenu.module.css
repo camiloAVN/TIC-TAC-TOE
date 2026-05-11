@@ -1,0 +1,70 @@
+.screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  overflow: hidden;   /* el menú debe caber siempre sin scroll */
+  padding: 1rem;
+  animation: fadeIn 0.8s ease both;
+}
+
+.logoWrap {
+  text-align: center;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+  animation: glitchLoop 6s infinite;
+  line-height: 1;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.5vw, 0.95rem);
+  letter-spacing: 0.25em;
+  color: var(--color-gray-light);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.7rem, 2vh, 1.2rem);
+  align-items: center;
+  min-width: min(300px, 80vw);
+}
+
+.backendStatus {
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+  letter-spacing: 0.1em;
+  color: var(--color-gray);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-error);
+  flex-shrink: 0;
+}
+
+.dot.online {
+  background: var(--color-success);
+  box-shadow: 0 0 6px var(--color-success);
+  animation: connectedPulse 2s infinite;
+}

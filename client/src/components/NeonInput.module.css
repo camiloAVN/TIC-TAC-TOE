@@ -1,0 +1,48 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: var(--border-radius);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.input::placeholder {
+  color: var(--color-gray);
+}
+
+.input:focus {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.15), var(--glow-cyan);
+  background: rgba(0, 240, 255, 0.07);
+}
+
+.input.error {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px rgba(255, 68, 102, 0.15);
+}
+
+.errorMsg {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-error);
+  min-height: 1.1em;
+}

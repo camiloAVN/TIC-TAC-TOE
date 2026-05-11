@@ -1,0 +1,70 @@
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 240, 255, 0.02);
+  cursor: pointer;
+  transition: background var(--transition);
+  overflow: hidden;
+}
+
+.cell:hover:not(.occupied):not(.disabled) {
+  background: rgba(0, 240, 255, 0.07);
+}
+
+.cell.occupied {
+  cursor: default;
+}
+
+.cell.disabled {
+  cursor: not-allowed;
+}
+
+.cell.winning {
+  background: rgba(0, 240, 255, 0.08);
+}
+
+/* SVG para X */
+.xSvg {
+  width: 70%;
+  height: 70%;
+  animation: scaleIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.xLine {
+  stroke: var(--color-cyan);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px var(--color-cyan));
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: drawX1 0.3s ease both;
+}
+
+.xLine2 {
+  animation-delay: 0.1s;
+}
+
+/* SVG para O */
+.oSvg {
+  width: 70%;
+  height: 70%;
+  animation: scaleIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.oCircle {
+  fill: none;
+  stroke: var(--color-magenta);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px var(--color-magenta));
+  stroke-dasharray: 283;
+  stroke-dashoffset: 0;
+  animation: drawO 0.4s ease both;
+}
+
+/* Estado hover fantasma */
+.ghost {
+  opacity: 0.18;
+}

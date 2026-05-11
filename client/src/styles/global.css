@@ -1,0 +1,89 @@
+/* Variables CSS globales — paleta cyberpunk */
+:root {
+  --color-bg: #0a0a0f;
+  --color-bg-secondary: #0d0d1a;
+  --color-cyan: #00f0ff;
+  --color-magenta: #ff00aa;
+  --color-white: #e0e8ff;
+  --color-gray: #4a5580;
+  --color-gray-light: #8090c0;
+  --color-success: #00ff88;
+  --color-error: #ff4466;
+
+  --glow-cyan: 0 0 8px #00f0ff, 0 0 20px #00f0ff44, 0 0 40px #00f0ff22;
+  --glow-magenta: 0 0 8px #ff00aa, 0 0 20px #ff00aa44, 0 0 40px #ff00aa22;
+  --glow-white: 0 0 8px #e0e8ff, 0 0 20px #e0e8ff44;
+
+  --font-title: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  --border-radius: 4px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* evita scroll en el documento raíz */
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* El root puede hacer scroll: así cada pantalla controla su propio overflow
+   mientras el fondo (fixed) siempre cubre toda la pantalla */
+#root {
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Grid de fondo tipo TRON */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-cyan); border-radius: 3px; }
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-title);
+}
+
+input {
+  font-family: var(--font-body);
+}

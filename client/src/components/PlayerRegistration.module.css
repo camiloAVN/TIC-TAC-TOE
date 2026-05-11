@@ -1,0 +1,163 @@
+.screen {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;   /* no centrar verticalmente — dejar que scrollee */
+  min-height: 100vh;
+  padding: clamp(1rem, 3vh, 2.5rem) clamp(1rem, 3vw, 2rem);
+  padding-bottom: 2rem;
+  animation: fadeIn 0.6s ease both;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--color-cyan);
+  text-shadow: var(--glow-cyan);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  color: var(--color-gray-light);
+  letter-spacing: 0.12em;
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+  text-align: center;
+}
+
+.forms {
+  display: flex;
+  flex-wrap: wrap;           /* apilarse cuando no hay ancho suficiente */
+  gap: clamp(1rem, 2vw, 2.5rem);
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.playerForm {
+  background: rgba(0, 240, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: 8px;
+  padding: clamp(1rem, 2vw, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  /* ancho flexible: entre 260px y 360px, se adapta al espacio disponible */
+  flex: 1 1 260px;
+  max-width: 360px;
+  animation: scaleIn 0.4s ease both;
+}
+
+.playerForm.player2 {
+  border-color: rgba(255, 0, 170, 0.15);
+  background: rgba(255, 0, 170, 0.03);
+  animation-delay: 0.1s;
+}
+
+.playerTitle {
+  font-family: var(--font-title);
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+.player2 .playerTitle {
+  color: var(--color-magenta);
+  text-shadow: var(--glow-magenta);
+  border-bottom-color: rgba(255, 0, 170, 0.15);
+}
+
+.symbolPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.symbolLabel {
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.symbols {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.symbolBtn {
+  flex: 1;
+  padding: 0.6rem;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 900;
+  background: transparent;
+  border: 2px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--border-radius);
+  color: var(--color-gray-light);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.symbolBtn:hover:not(:disabled) {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.symbolBtn.selected {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: var(--glow-cyan);
+}
+
+.player2 .symbolBtn:hover:not(:disabled) {
+  border-color: var(--color-magenta);
+  color: var(--color-magenta);
+  box-shadow: var(--glow-magenta);
+}
+
+.player2 .symbolBtn.selected {
+  border-color: var(--color-magenta);
+  color: var(--color-magenta);
+  background: rgba(255, 0, 170, 0.1);
+  box-shadow: var(--glow-magenta);
+}
+
+.symbolBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 240, 255, 0.25);
+  font-family: var(--font-title);
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  letter-spacing: 0.1em;
+  flex: 0 0 auto;    /* no crece ni encoge con flex-wrap */
+  align-self: center;
+}
