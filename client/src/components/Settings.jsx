@@ -3,6 +3,7 @@ import { useGame } from '../context/GameContext';
 import {
   getCompanies, createCompany, updateCompany, deleteCompany, getCompanyPlayers,
 } from '../utils/api';
+import { useLiDARCalibration } from '../hooks/useLiDARCalibration';
 import { GlowButton } from './GlowButton';
 import styles from './Settings.module.css';
 
@@ -238,12 +239,161 @@ function RecordsView({ company, onBack }) {
   );
 }
 
+// ── Vista: calibración LiDAR ─────────────────────────────────────────────────
+const CALIB_FIELDS = [
+  { key: 'lim_izq',           label: 'Límite izquierdo',  unit: '°', min: 90,   max: 180, step: 0.5  },
+  { key: 'lim_der',           label: 'Límite derecho',    unit: '°', min: 180,  max: 270, step: 0.5  },
+  { key: 'dist_min',          label: 'Distancia mínima',  unit: 'm', min: 0,    max: 1,   step: 0.01 },
+  { key: 'dist_max',          label: 'Distancia máxima',  unit: 'm', min: 0.5,  max: 3,   step: 0.01 },
+  { key: 'f_corte1',          label: 'Corte fila 1→2',   unit: '',  min: 0,    max: 1,   step: 0.01 },
+  { key: 'f_corte2',          label: 'Corte fila 2→3',   unit: '',  min: 0,    max: 1,   step: 0.01 },
+  { key: 'umbral_diferencia', label: 'Umbral diferencia', unit: 'm', min: 0.01, max: 0.3, step: 0.01 },
+  { key: 'min_puntos',        label: 'Puntos mínimos',    unit: '',  min: 1,    max: 30,  step: 1    },
+  { key: 'cooldown_seg',      label: 'Cooldown',          unit: 's', min: 0.5,  max: 5,   step: 0.1  },
+  { key: 'background_frames', label: 'Frames de fondo',   unit: '',  min: 10,   max: 200, step: 1    },
+];
+
+function LidarView() {
+  const {
+    connected, config,
+    bgReady, bgProgress,
+    lastCell,
+    calibMode, toggleCalibMode,
+    saveConfig, resetBg,
+  } = useLiDARCalibration();
+
+  const [localCfg, setLocalCfg] = useState({});
+  const [wsHost, setWsHost] = useState(() => localStorage.getItem('triqui_ws_host') || 'localhost');
+  const [wsPort, setWsPort] = useState(() => localStorage.getItem('triqui_ws_port') || '8765');
+
+  useEffect(() => {
+    if (config) setLocalCfg(config);
+  }, [config]);
+
+  const handleField = (key, value) => {
+    setLocalCfg(prev => ({ ...prev, [key]: parseFloat(value) }));
+  };
+
+  const handleSave = () => {
+    localStorage.setItem('triqui_ws_host', wsHost.trim());
+    localStorage.setItem('triqui_ws_port', wsPort.trim());
+    saveConfig(localCfg);
+  };
+
+  return (
+    <div className={styles.lidarLayout}>
+      {/* Panel izquierdo: estado + parámetros */}
+      <div className={styles.lidarPanel}>
+
+        {/* Estado */}
+        <div className={styles.lidarSection}>
+          <div className={styles.lidarSectionTitle}>Estado</div>
+          <div className={styles.lidarStatus}>
+            <span className={`${styles.lidarDot} ${connected ? styles.on : ''}`} />
+            {connected ? 'LiDAR conectado' : 'LiDAR desconectado'}
+            {connected && calibMode && (
+              <span className={styles.calibModeOn}>CALIBRACIÓN ACTIVA</span>
+            )}
+          </div>
+          {connected && (
+            <>
+              <div className={styles.bgBar}>
+                <div className={styles.bgBarFill} style={{ width: `${bgProgress}%` }} />
+              </div>
+              <div className={`${styles.bgStatus} ${bgReady ? styles.ready : styles.building}`}>
+                {bgReady ? '✓ Fondo listo' : `Construyendo fondo… ${bgProgress}%`}
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Conexión WebSocket */}
+        <div className={styles.lidarSection}>
+          <div className={styles.lidarSectionTitle}>Conexión WebSocket</div>
+          <div className={styles.fieldRow}>
+            <span className={styles.fieldLabel}>Host</span>
+            <input
+              className={styles.hostInput}
+              value={wsHost}
+              onChange={e => setWsHost(e.target.value)}
+              placeholder="localhost"
+            />
+          </div>
+          <div className={styles.fieldRow}>
+            <span className={styles.fieldLabel}>Puerto</span>
+            <input
+              className={styles.fieldInput}
+              type="number"
+              value={wsPort}
+              onChange={e => setWsPort(e.target.value)}
+              placeholder="8765"
+            />
+            <span className={styles.fieldUnit} />
+          </div>
+        </div>
+
+        {/* Parámetros */}
+        <div className={styles.lidarSection}>
+          <div className={styles.lidarSectionTitle}>Parámetros de calibración</div>
+          {CALIB_FIELDS.map(({ key, label, unit, min, max, step }) => (
+            <div key={key} className={styles.fieldRow}>
+              <span className={styles.fieldLabel}>{label}</span>
+              <input
+                className={styles.fieldInput}
+                type="number"
+                min={min}
+                max={max}
+                step={step}
+                value={localCfg[key] ?? ''}
+                onChange={e => handleField(key, e.target.value)}
+                disabled={!config}
+              />
+              <span className={styles.fieldUnit}>{unit}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Acciones */}
+        <div className={styles.calibActions}>
+          <GlowButton size="small" onClick={handleSave} disabled={!connected}>
+            Guardar config
+          </GlowButton>
+          <GlowButton size="small" variant="magenta" onClick={resetBg} disabled={!connected || bgReady}>
+            Resetear fondo
+          </GlowButton>
+          <GlowButton
+            size="small"
+            variant={calibMode ? 'magenta' : undefined}
+            onClick={() => toggleCalibMode(!calibMode)}
+            disabled={!connected}
+          >
+            {calibMode ? 'Detener calibración' : 'Iniciar calibración'}
+          </GlowButton>
+        </div>
+      </div>
+
+      {/* Grid de previsualización 3×3 */}
+      <div className={styles.previewGrid}>
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(idx => (
+          <div
+            key={idx}
+            className={`${styles.previewCell} ${lastCell === idx ? styles.hit : ''}`}
+          >
+            <span className={styles.cellNum}>{idx + 1}</span>
+            <span className={styles.cellIdx}>cel {idx}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ── Componente principal ──────────────────────────────────────────────────────
 export function Settings() {
   const { goToMenu, backendOnline, activeCompany, startCompanySession, endCompanySession } = useGame();
   const [companies, setCompanies] = useState([]);
   const [loadingList, setLoadingList] = useState(true);
-  const [view, setView] = useState('companies'); // 'companies' | 'records'
+  const [view, setView] = useState('companies'); // 'companies' | 'records' | 'lidar'
   const [selectedCompany, setSelectedCompany] = useState(null);
 
   useEffect(() => {
@@ -292,11 +442,22 @@ export function Settings() {
     <div className={styles.screen}>
       <div className={styles.header}>
         <h2 className={styles.title}>
-          {view === 'records' ? '← Registros' : '⚙ Empresas / Eventos'}
+          {view === 'records' ? '← Registros' : view === 'lidar' ? '⚙ Calibración LiDAR' : '⚙ Empresas / Eventos'}
         </h2>
-        <GlowButton size="small" variant="magenta" onClick={view === 'records' ? () => setView('companies') : goToMenu}>
-          {view === 'records' ? 'Volver a Empresas' : 'Volver al Menú'}
-        </GlowButton>
+        <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
+          {view === 'companies' && (
+            <GlowButton size="small" onClick={() => setView('lidar')}>
+              Calibración LiDAR
+            </GlowButton>
+          )}
+          <GlowButton
+            size="small"
+            variant="magenta"
+            onClick={view === 'companies' ? goToMenu : () => setView('companies')}
+          >
+            {view === 'companies' ? 'Volver al Menú' : 'Volver a Empresas'}
+          </GlowButton>
+        </div>
       </div>
 
       {!backendOnline && (
@@ -325,6 +486,8 @@ export function Settings() {
           onBack={() => setView('companies')}
         />
       )}
+
+      {view === 'lidar' && <LidarView />}
     </div>
   );
 }

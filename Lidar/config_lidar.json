@@ -1,0 +1,22 @@
+{
+  "puerto_serial": "/dev/ttyUSB0",
+  "baudrate": 512000,
+  "frecuencia_scan": 12.0,
+  "sample_rate": 4,
+
+  "lim_izq": 135.0,
+  "lim_der": 225.0,
+  "dist_min": 0.15,
+  "dist_max": 1.10,
+  "f_corte1": 0.43,
+  "f_corte2": 0.76,
+
+  "umbral_diferencia": 0.05,
+  "min_puntos": 8,
+  "cooldown_seg": 1.5,
+
+  "background_frames": 40,
+  "alpha_adaptacion": 0.015,
+
+  "ws_puerto": 8765
+}

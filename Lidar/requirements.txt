@@ -1,0 +1,11 @@
+# Dependencias Python — Jetson Nano / Linux
+#
+# YDLidar SDK: instalar desde fuente (no disponible en PyPI para ARM)
+#   git clone https://github.com/YDLIDAR/YDLidar-SDK.git
+#   cd YDLidar-SDK && mkdir build && cd build
+#   cmake .. && make -j4 && sudo make install
+#   cd ../python && pip install .
+#
+# Resto de dependencias:
+websockets>=10.4
+numpy>=1.19.0

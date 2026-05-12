@@ -46,7 +46,7 @@ export function GameBoard() {
     isCPUTurn,
   } = useGameLogic({ player1, player2, mode: gameMode, onGameEnd: handleGameEnd });
 
-  const { connected } = useWebSocket((cellIndex) => {
+  const { connected, bgReady, bgProgress } = useWebSocket((cellIndex) => {
     if (!gameResult && !isCPUTurn) {
       handleMove(cellIndex);
     }
@@ -110,7 +110,9 @@ export function GameBoard() {
       {/* Indicador WebSocket */}
       <div className={styles.wsIndicator}>
         <span className={`${styles.wsDot} ${connected ? styles.connected : ''}`} />
-        {connected ? 'LiDAR conectado' : 'LiDAR desconectado'}
+        {!connected && 'LiDAR desconectado'}
+        {connected && bgReady  && 'LiDAR listo'}
+        {connected && !bgReady && `LiDAR calibrando… ${bgProgress}%`}
       </div>
     </div>
   );

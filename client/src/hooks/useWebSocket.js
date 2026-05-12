@@ -1,71 +1,95 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 
-const WS_URL = 'ws://localhost:8765';
-const RECONNECT_INTERVAL = 3000;
+const RECONNECT_MS = 3000;
 
 /**
- * Hook para conexión con el sensor LiDAR vía WebSocket.
- * Cuando no hay conexión, el juego funciona normalmente con clics de mouse.
- * Mensajes esperados: { "event": "ball_detected", "cell": 0-8 }
+ * Hook WebSocket bidireccional para comunicación con el sensor LiDAR.
+ *
+ * @param {function} onCellDetected  - callback(cellIndex: 0-8) al detectar impacto
+ * @param {function} onMessage       - callback(msg: object) para TODOS los eventos entrantes
+ * @param {string}   wsUrl           - URL del WebSocket (default: localStorage o ws://localhost:8765)
  */
-export function useWebSocket(onCellDetected) {
+export function useWebSocket(onCellDetected, onMessage, wsUrl) {
   const [connected, setConnected] = useState(false);
-  const wsRef = useRef(null);
-  const reconnectTimer = useRef(null);
-  const onCellDetectedRef = useRef(onCellDetected);
-  onCellDetectedRef.current = onCellDetected;
+  const [bgReady, setBgReady] = useState(false);
+  const [bgProgress, setBgProgress] = useState(0);
+
+  const wsRef        = useRef(null);
+  const reconnectRef = useRef(null);
+  const onCellRef    = useRef(onCellDetected);
+  const onMsgRef     = useRef(onMessage);
+  onCellRef.current  = onCellDetected;
+  onMsgRef.current   = onMessage;
+
+  // URL efectiva: argumento > localStorage > default
+  const getUrl = useCallback(() => {
+    if (wsUrl) return wsUrl;
+    const host = localStorage.getItem('triqui_ws_host') || 'localhost';
+    const port = localStorage.getItem('triqui_ws_port') || '8765';
+    return `ws://${host}:${port}`;
+  }, [wsUrl]);
+
+  const sendMessage = useCallback((msg) => {
+    if (wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify(msg));
+    }
+  }, []);
 
   const connect = useCallback(() => {
-    // Limpiar instancia anterior si existe
     if (wsRef.current) {
-      wsRef.current.onopen = null;
+      wsRef.current.onopen    = null;
       wsRef.current.onmessage = null;
-      wsRef.current.onclose = null;
-      wsRef.current.onerror = null;
+      wsRef.current.onclose   = null;
+      wsRef.current.onerror   = null;
     }
 
     try {
-      const ws = new WebSocket(WS_URL);
+      const ws = new WebSocket(getUrl());
       wsRef.current = ws;
 
       ws.onopen = () => {
         setConnected(true);
-        if (reconnectTimer.current) {
-          clearTimeout(reconnectTimer.current);
-          reconnectTimer.current = null;
+        if (reconnectRef.current) {
+          clearTimeout(reconnectRef.current);
+          reconnectRef.current = null;
         }
       };
 
-      ws.onmessage = (event) => {
+      ws.onmessage = (e) => {
         try {
-          const data = JSON.parse(event.data);
+          const data = JSON.parse(e.data);
+
           if (data.event === 'ball_detected' && typeof data.cell === 'number') {
-            onCellDetectedRef.current(data.cell);
+            onCellRef.current?.(data.cell);
           }
-        } catch {
-          // Ignorar mensajes mal formados
-        }
+          if (data.event === 'lidar_status') {
+            setBgReady(!!data.background_ready);
+            if (typeof data.background_progress === 'number') {
+              setBgProgress(data.background_progress);
+            }
+          }
+
+          // Pasar todos los eventos al handler opcional
+          onMsgRef.current?.(data);
+        } catch {}
       };
 
       ws.onclose = () => {
         setConnected(false);
-        // Reintentar conexión automáticamente
-        reconnectTimer.current = setTimeout(connect, RECONNECT_INTERVAL);
+        setBgReady(false);
+        reconnectRef.current = setTimeout(connect, RECONNECT_MS);
       };
 
-      ws.onerror = () => {
-        ws.close();
-      };
+      ws.onerror = () => { ws.close(); };
     } catch {
-      // WebSocket no disponible, reintento silencioso
-      reconnectTimer.current = setTimeout(connect, RECONNECT_INTERVAL);
+      reconnectRef.current = setTimeout(connect, RECONNECT_MS);
     }
-  }, []);
+  }, [getUrl]);
 
   useEffect(() => {
     connect();
     return () => {
-      if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
+      if (reconnectRef.current) clearTimeout(reconnectRef.current);
       if (wsRef.current) {
         wsRef.current.onclose = null;
         wsRef.current.close();
@@ -73,5 +97,5 @@ export function useWebSocket(onCellDetected) {
     };
   }, [connect]);
 
-  return { connected };
+  return { connected, bgReady, bgProgress, sendMessage };
 }

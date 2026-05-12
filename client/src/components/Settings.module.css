@@ -342,3 +342,216 @@
   width: 100%;
   max-width: 860px;
 }
+
+/* ── Vista calibración LiDAR ─────────────────────────── */
+.lidarLayout {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  max-width: 960px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.lidarPanel {
+  flex: 1 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.lidarSection {
+  background: rgba(0, 240, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+  border-radius: 6px;
+  padding: 1.2rem;
+}
+
+.lidarSectionTitle {
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+/* Campo numérico */
+.fieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+
+.fieldLabel {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-gray-light);
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+
+.fieldInput {
+  width: 80px;
+  padding: 0.35rem 0.6rem;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--border-radius);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: right;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.fieldInput:focus {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.12);
+}
+
+.fieldUnit {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-gray);
+  width: 28px;
+}
+
+/* Campo de texto (host WS) */
+.hostInput {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: var(--border-radius);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  outline: none;
+  transition: all var(--transition);
+  margin-top: 0.4rem;
+}
+
+.hostInput:focus {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.12);
+}
+
+/* Barra de progreso del fondo */
+.bgBar {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 240, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.bgBarFill {
+  height: 100%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 6px var(--color-cyan);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.bgStatus {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+
+.bgStatus.ready    { color: var(--color-success); }
+.bgStatus.building { color: var(--color-cyan); }
+
+/* Grid de previsualización 3×3 */
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  flex: 0 0 auto;
+  width: 260px;
+}
+
+.previewCell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: 4px;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  transition: all 0.2s ease;
+  gap: 2px;
+}
+
+.previewCell.hit {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: var(--glow-cyan);
+  animation: pulseGlow 0.8s ease;
+}
+
+.cellNum {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cellIdx {
+  font-size: 0.6rem;
+  color: inherit;
+  opacity: 0.6;
+  font-family: var(--font-mono);
+}
+
+.calibActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.lidarStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.lidarDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-error);
+  flex-shrink: 0;
+}
+
+.lidarDot.on {
+  background: var(--color-success);
+  box-shadow: 0 0 6px var(--color-success);
+  animation: connectedPulse 2s infinite;
+}
+
+.calibModeOn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-magenta);
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(255, 0, 170, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 0, 170, 0.07);
+  animation: pulseGlow 2s infinite;
+}
